@@ -2,7 +2,7 @@ FROM ghcr.io/getzola/zola:v0.21.0 as builder
 
 COPY . /project
 WORKDIR /project
-RUN ["zola", "build", "--port", "2222"]
+RUN ["zola", "build"]
 
 FROM nginx:alpine
 COPY nginx/nginx.conf /etc/nginx/nginx.conf
