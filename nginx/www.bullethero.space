@@ -1,0 +1,7 @@
+server {
+	listen 80;
+	server_name www.bullethero.space;
+
+	# Redirect all traffic to bullethero.space
+	return 301 https://bullethero.space$request_uri;
+}
