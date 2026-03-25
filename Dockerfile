@@ -8,4 +8,4 @@ FROM nginx:alpine
 COPY nginx/nginx.conf /etc/nginx/nginx.conf
 COPY --from=builder /project/public /usr/share/nginx/html
 
-#EXPOSE 8080:8080
+#EXPOSE 8081:8081
