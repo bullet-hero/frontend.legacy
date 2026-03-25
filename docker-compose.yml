@@ -1,0 +1,10 @@
+services:
+  vertoker-net: 
+    image: bullethero-space
+    container_name: bullethero-space
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "80:2222/tcp"
+    restart: unless-stopped
