@@ -6,5 +6,5 @@ services:
       context: .
       dockerfile: Dockerfile
     ports:
-      - "80:2222/tcp"
+      - "80:1111/tcp"
     restart: unless-stopped
