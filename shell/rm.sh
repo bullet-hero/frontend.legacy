@@ -2,7 +2,7 @@ rm -rf /var/www/bullethero.space
 rm -rf /var/www/bullethero.ru
 rm -rf /var/www/www.bullethero.space
 
-docker rm vertoker.net
+docker rm bullethero.space
 
 rm -rf /etc/nginx/sites-available/bullethero.space
 rm -rf /etc/nginx/sites-available/bullethero.ru
