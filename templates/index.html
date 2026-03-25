@@ -1,1 +1,264 @@
-Hello guys
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Bullet Hero</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            padding: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 0.25rem;
+            background: linear-gradient(135deg, #fff, #ff6a00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+        }
+
+        .tagline {
+            text-align: center;
+            font-size: 1rem;
+            color: #ccc;
+            margin-bottom: 1rem;
+        }
+
+        /* Видео контейнер - уменьшенный размер */
+        .video-container {
+            position: relative;
+            padding-bottom: 40%; /* Уменьшенная высота */
+            height: 0;
+            overflow: hidden;
+            border-radius: 1rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 1rem;
+        }
+
+        /* Кнопки магазинов */
+        .stores {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .store-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 3rem;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .store-btn:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .store-btn.steam:hover {
+            background: #1b2838;
+            border-color: #66c0f4;
+        }
+
+        .store-btn.play:hover {
+            background: #3ddc84;
+            color: #000;
+        }
+
+        .store-btn.apple:hover {
+            background: #000;
+            border-color: #fff;
+        }
+
+        /* Социальные сети */
+        .socials {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .socials h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            color: #ff6a00;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.6rem 1.2rem;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 2rem;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .social-link:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .social-link.youtube:hover {
+            background: #ff0000;
+        }
+
+        .social-link.discord:hover {
+            background: #5865f2;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            body {
+                padding: 0.5rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .tagline {
+                font-size: 0.85rem;
+                margin-bottom: 0.75rem;
+            }
+
+            .video-container {
+                padding-bottom: 50%;
+                margin-bottom: 1rem;
+            }
+
+            .store-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.8rem;
+            }
+
+            .social-link {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+            
+            .socials h3 {
+                font-size: 1rem;
+                margin-bottom: 0.75rem;
+            }
+        }
+
+        /* Для очень высоких экранов */
+        @media (min-height: 800px) {
+            .video-container {
+                padding-bottom: 35%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>BULLET HERO</h1>
+        <div class="tagline">
+            Dodge, Survive, Repeat
+        </div>
+
+        <!-- YouTube видео -->
+        <div class="video-container">
+            <iframe 
+                src="https://www.youtube.com/embed/T_J5XeRME7w" 
+                title="Bullet Hero Trailer"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <!-- Магазины приложений -->
+        <div class="stores">
+            <a href="#" class="store-btn steam" target="_blank">
+                🎮 Steam
+            </a>
+            <a href="#" class="store-btn play" target="_blank">
+                📱 Google Play
+            </a>
+            <a href="#" class="store-btn apple" target="_blank">
+                🍎 App Store
+            </a>
+        </div>
+
+        <!-- Социальные сети -->
+        <div class="socials">
+            <h3>Join to community</h3>
+            <div class="social-links">
+                <a href="#" class="social-link youtube" target="_blank">
+                    ▶️ YouTube
+                </a>
+                <a href="#" class="social-link discord" target="_blank">
+                    💬 Discord
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
