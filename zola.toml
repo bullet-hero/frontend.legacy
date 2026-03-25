@@ -1,0 +1,13 @@
+# The URL the site will be built for
+base_url = "https://bullethero.space"
+
+# Whether to automatically compile all Sass files in the sass directory
+compile_sass = true
+
+[markdown]
+
+[markdown.highlighting]
+theme = "catppuccin-mocha"
+
+[extra]
+# Put all your custom variables here

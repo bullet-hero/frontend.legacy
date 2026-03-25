@@ -1,0 +1,13 @@
+.git/
+.idea/
+.vs/
+.github/
+.direnv/
+.envrc
+public/
+assets/
+README.md
+LICENSE
+.dockerignore
+Dockerfile
+docker-compose.yml
