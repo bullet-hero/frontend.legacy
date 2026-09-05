@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — Bullet Hero</title>
+    <meta name="description" content="{{ page.description | default(value="Privacy Policy of Bullet Hero") }}">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            background-attachment: fixed;
+            color: #dcdce6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 2rem 1rem;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 850px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            padding: 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Навигация */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem 1.1rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 2rem;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* Содержимое документа */
+        .content h1 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff, #ff6a00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+            line-height: 1.3;
+        }
+
+        .content h1:not(:first-child) {
+            margin-top: 1rem;
+        }
+
+        .content h2 {
+            font-size: 1.3rem;
+            color: #ff6a00;
+            margin: 2.5rem 0 0.9rem;
+        }
+
+        .content p {
+            margin-bottom: 1rem;
+        }
+
+        .content ul {
+            margin: 0 0 1rem 1.25rem;
+        }
+
+        .content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .content strong {
+            color: #fff;
+        }
+
+        .content a {
+            color: #ff9a4d;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 154, 77, 0.4);
+        }
+
+        .content a:hover {
+            color: #ffb877;
+            border-bottom-color: #ffb877;
+        }
+
+        .content code {
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.9em;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 0.3rem;
+            padding: 0.1rem 0.4rem;
+            color: #ffb877;
+            word-break: break-word;
+        }
+
+        .content hr {
+            border: none;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+            margin: 3rem 0;
+        }
+
+        /* Якоря не уезжают под верхний край экрана */
+        .content h1[id],
+        .content h2[id] {
+            scroll-margin-top: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 0.75rem;
+                font-size: 0.95rem;
+            }
+
+            .container {
+                padding: 1.25rem;
+                border-radius: 1.25rem;
+            }
+
+            .content h1 {
+                font-size: 1.5rem;
+            }
+
+            .content h2 {
+                font-size: 1.15rem;
+                margin-top: 2rem;
+            }
+
+            .nav-link {
+                padding: 0.45rem 0.9rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="topbar">
+            <a href="{{ config.base_url }}" class="nav-link">← Bullet Hero</a>
+            <div class="lang-switch">
+                <a href="#english" class="nav-link">English</a>
+                <a href="#russian" class="nav-link">Русский</a>
+            </div>
+        </div>
+
+        <div class="content">
+            {{ page.content | safe }}
+        </div>
+    </div>
+</body>
+</html>
